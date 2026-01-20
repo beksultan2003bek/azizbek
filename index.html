@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avto Yordam Kontakt | Азизбек Нагметуллаев</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .avatar {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 42px;
+            font-weight: bold;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .avatar-initials {
+            font-size: 38px;
+        }
+        
+        h1 {
+            color: #1a2980;
+            margin-bottom: 8px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        
+        /* 📞 TELEFON RAQAMI KO'RINISHI (QO'NG'IROQ TUGMASI) */
+        .phone-display {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 26px; /* KATTA QILINDI */
+            font-weight: 900; /* QALIN QILINDI */
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer; /* KURSOR KO'RSATGICHI */
+            transition: all 0.3s ease;
+            text-decoration: none; /* CHIZIQNI OLIB TASHLASH */
+            border: 3px solid transparent;
+            animation: phonePulse 2s infinite;
+        }
+
+        @keyframes phonePulse {
+            0% { transform: scale(1); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 12px 25px rgba(37, 211, 102, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4); }
+        }
+        
+        .phone-display:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.5);
+            border-color: white;
+            background: linear-gradient(to right, #128C7E, #25D366);
+        }
+        
+        .phone-display:active {
+            transform: translateY(0) scale(1);
+        }
+        
+        .phone-display i {
+            font-size: 32px; /* BELGINI KATTA QILISH */
+            animation: phoneRing 1.5s infinite;
+        }
+
+        @keyframes phoneRing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+        }
+        
+        .car-plate {
+            display: inline-block;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 24px; /* KATTA QILINDI */
+            letter-spacing: 4px; /* HARFLAR ORASI KENG */
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 3px solid white;
+            animation: plateGlow 3s infinite alternate;
+        }
+
+        @keyframes plateGlow {
+            0% { box-shadow: 0 5px 15px rgba(255, 126, 95, 0.4); }
+            100% { box-shadow: 0 5px 20px rgba(255, 126, 95, 0.8), 0 0 30px rgba(255, 190, 155, 0.4); }
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px; /* KATTA QILINDI */
+            font-weight: 700; /* QALIN QILINDI */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            min-height: 100px; /* BALAND QILINDI */
+        }
+        
+        .btn i {
+            font-size: 32px; /* BELGILAR KATTA */
+            margin-bottom: 12px;
+        }
+        
+        .btn-call {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            grid-column: span 2;
+            font-size: 20px; /* ENG KATTA */
+            font-weight: 800;
+            padding: 25px 20px;
+            animation: callBtnPulse 2.5s infinite;
+        }
+
+        @keyframes callBtnPulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            }
+            50% { 
+                transform: scale(1.03); 
+                box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+            }
+        }
+        
+        .btn-sms {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+        
+        .btn:active {
+            transform: translateY(0) scale(1);
+        }
+        
+        .message-preview {
+            background: #fff3e0;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 5px solid #ff9800;
+            font-size: 16px;
+            color: #5d4037;
+        }
+        
+        .message-preview strong {
+            color: #1a2980;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .instructions {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            font-size: 15px;
+            color: #2e7d32;
+            border-left: 5px solid #4caf50;
+            text-align: left;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            margin: 12px 0;
+        }
+        
+        .instructions li {
+            margin: 10px 0;
+            font-weight: 500;
+        }
+        
+        .test-button {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .test-button:hover {
+            background: #f57c00;
+            transform: translateY(-3px);
+        }
+        
+        .call-notice {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: #f57c00;
+            font-weight: 600;
+            border: 2px dashed #ffb300;
+            animation: noticeBlink 3s infinite;
+        }
+
+        @keyframes noticeBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            .buttons {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .btn-call, .btn-instagram {
+                grid-column: span 1;
+            }
+            
+            .phone-display {
+                font-size: 22px;
+                padding: 18px;
+            }
+            
+            .btn {
+                padding: 18px 12px;
+                min-height: 90px;
+            }
+            
+            .btn i {
+                font-size: 28px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="avatar">
+            <span class="avatar-initials">АН</span>
+        </div>
+        
+        <h1>Азизбек Нагметуллаев</h1>
+        <p class="subtitle">Avtomobil egasi | Favqulodda aloqa</p>
+        
+        <!-- 📞 TELEFON RAQAMI (USTIGA BOSILADIGAN) -->
+        <a href="tel:+998913902221" class="phone-display" onclick="return checkMobile()">
+            <i class="fas fa-phone-alt"></i>
+            <span class="phone-number">+998 91 390 22 21</span>
+        </a>
+        
+        <div class="call-notice">
+            <i class="fas fa-info-circle"></i> Telefon raqamiga bosing yoki pastdagi "QO'NG'IROQ QILISH" tugmasiga bosing
+        </div>
+        
+        <div class="car-plate">95 L 437 RA</div>
+        
+        <!-- Avtomatik xabar namunalari -->
+        <div class="message-preview">
+            <strong>📨 SMS/WhatsApp da avtomatik ochiladigan xabar:</strong>
+            "Assalomu aleykum Azizbek! Sizning avtomobilingiz (95 L 437 RA) haqida aloqa qilishim kerak."
+        </div>
+        
+        <div class="buttons">
+            <!-- Qo'ng'iroq qilish tugmasi -->
+            <a href="tel:+998913902221" class="btn btn-call" onclick="return checkMobile()">
+                <i class="fas fa-phone-alt"></i>
+                QO'NG'IROQ QILISH
+            </a>
+            
+            <!-- SMS yuborish tugmasi -->
+            <a href="sms:+998913902221?body=Assalomu%20aleykum%20Azizbek!%20Sizning%20avtomobilingiz%20(95%20L%20437%20RA)%20haqida%20aloqa%20qilishim%20kerak." 
+               class="btn btn-sms" onclick="return checkMobile()">
+                <i class="fas fa-comment-sms"></i>
+                SMS YUBORISH
+            </a>
+            
+            <!-- WhatsApp tugmasi -->
+            <a href="https://wa.me/998913902221?text=Assalomu%20aleykum%20Azizbek!%20Sizning%20avtomobilingiz%20(95%20L%20437%20RA)%20haqida%20aloqa%20qilishim%20kerak." 
+               class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                WHATSAPP
+            </a>
+            
+            <!-- Instagram tugmasi -->
+            <a href="https://www.instagram.com/nagimetullaev.19?igsh=MXZ6eXlsdTYza2s2Zg==" 
+               class="btn btn-instagram" target="_blank">
+                <i class="fab fa-instagram"></i>
+                INSTAGRAM
+            </a>
+        </div>
+        
+        <!-- Qo'shimcha xabar variantlari -->
+        <div style="margin-top: 20px; background: #f0f7ff; padding: 15px; border-radius: 10px; text-align: left;">
+            <strong style="color: #1a2980; font-size: 18px;">⚡ Tez xabar variantlari:</strong>
+            <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px;">
+                <button class="test-button" style="background: #4CAF50; padding: 10px 15px; font-size: 14px;" 
+                        onclick="sendMessage('Assalomu%20aleykum%20Azizbek!%20Avariya%20bo%27ldi%2C%20darhol%20aloqa%20qiling.')">
+                    🚨 Avariya haqida
+                </button>
+                <button class="test-button" style="background: #FF9800; padding: 10px 15px; font-size: 14px;" 
+                        onclick="sendMessage('Assalomu%20aleykum%20Azizbek!%20Avtomobilingiz%20yo%27lda%20to%27siq%20bo%27lib%20turibdi.')">
+                    🚧 To'siq haqida
+                </button>
+                <button class="test-button" style="background: #9C27B0; padding: 10px 15px; font-size: 14px;" 
+                        onclick="sendMessage('Assalomu%20aleykum%20Azizbek!%20Avtomobilingizning%20eshigi%20ochiq%20qolibdi.')">
+                    🚪 Eshik ochiq
+                </button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <strong><i class="fas fa-info-circle"></i> Qo'llash yo'riqnomasi:</strong>
+            <ol>
+                <li><strong>Telefon raqamiga bosing</strong> - darhol qo'ng'iroq qilish oynasi ochiladi</li>
+                <li><strong>"QO'NG'IROQ QILISH" tugmasiga bosing</strong> - ham qo'ng'iroq qilish oynasi ochiladi</li>
+                <li><strong>SMS:</strong> "Assalomu aleykum Azizbek!" degan xabar bilan ochiladi</li>
+                <li><strong>WhatsApp:</strong> Xuddi shu xabar bilan ochiladi</li>
+                <li><strong>Yuqoridagi tez tugmalar</strong> orqali turli vaziyatlar uchun xabar yuborishingiz mumkin</li>
+            </ol>
+            
+            <button class="test-button" onclick="testAllMessages()">
+                <i class="fas fa-mobile-alt"></i> Barcha xabarlarni sinab ko'rish
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Telefon yoki kompyuterda ekanligini tekshirish
+        function checkMobile() {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            if (!isMobile) {
+                alert("⚠️ Iltimos, bu sahifani TELEFONINGIZDAN oching!\n\nKompyuterda 'tel:' va 'sms:' havolalari ishlamaydi.\n\nTelefon raqamini qo'lda terishingiz mumkin: +998 91 390 22 21");
+                return false;
+            }
+            return true;
+        }
+        
+        // Xabar yuborish funksiyasi
+        function sendMessage(message) {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // Telefonda - SMS app ga o'tkazish
+                window.location.href = `sms:+998913902221?body=${message}`;
+            } else {
+                // Kompyuterda - xabarni ko'rsatish
+                const decodedMessage = decodeURIComponent(message).replace(/%20/g, ' ');
+                alert(`📱 Telefonga yuboriladigan xabar:\n\n${decodedMessage}\n\nKompyuterda SMS yubora olmaysiz.`);
+            }
+        }
+        
+        // Barcha xabarlarni test qilish
+        function testAllMessages() {
+            const messages = [
+                "Assalomu aleykum Azizbek! Sizning avtomobilingiz (95 L 437 RA) haqida aloqa qilishim kerak.",
+                "Assalomu aleykum Azizbek! Avariya bo'ldi, darhol aloqa qiling.",
+                "Assalomu aleykum Azizbek! Avtomobilingiz yo'lda to'siq bo'lib turibdi.",
+                "Assalomu aleykum Azizbek! Avtomobilingizning eshigi ochiq qolibdi."
+            ];
+            
+            let messageText = "📋 Barcha tayyor xabar variantlari:\n\n";
+            messages.forEach((msg, index) => {
+                messageText += `${index + 1}. ${msg}\n\n`;
+            });
+            
+            messageText += "\n💡 Maslahat: Usbu xabarlardan birini tanlang va SMS yoki WhatsApp orqali yuboring.";
+            
+            alert(messageText);
+        }
+        
+        // Sahifa yuklanganda telefon tekshiruvi
+        window.onload = function() {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            if (!isMobile) {
+                setTimeout(() => {
+                    alert("ℹ️ Eslatma: Bu sahifa TELEFON uchun mo'ljallangan.\n\nXabarlarni ko'rish uchun 'Barcha xabarlarni sinab ko'rish' tugmasini bosing.");
+                }, 1000);
+            }
+            
+            // Telefon raqamiga hover effektini qo'shish
+            const phoneDisplay = document.querySelector('.phone-display');
+            if (phoneDisplay) {
+                phoneDisplay.addEventListener('click', function() {
+                    if (checkMobile()) {
+                        this.style.background = 'linear-gradient(to right, #128C7E, #25D366)';
+                        this.style.transform = 'scale(0.98)';
+                        
+                        setTimeout(() => {
+                            this.style.background = 'linear-gradient(to right, #25D366, #128C7E)';
+                            this.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
